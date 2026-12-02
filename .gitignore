@@ -1,0 +1,3 @@
+# Local run output (on GitHub this lives on the `data` branch)
+/data/
+*.tmp

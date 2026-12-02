@@ -1,0 +1,56 @@
+name: Monitor
+
+on:
+  schedule:
+    - cron: "*/5 * * * *" # every 5 minutes (GitHub may start it later)
+  workflow_dispatch: # "Run workflow" button for manual checks
+
+permissions:
+  contents: write # push results to the data branch
+  issues: write # open/close incident issues
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Check out data branch
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch --depth=1 origin data
+            git worktree add data FETCH_HEAD
+          else
+            echo "No data branch yet, starting fresh."
+            git worktree add --detach data
+            git -C data rm -rf --quiet .
+          fi
+
+      - name: Run checks
+        run: go run ./cmd/checker -config sites.yml -data data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+
+      # The data branch is replaced by a single fresh commit on every run, so it
+      # never accumulates thousands of commits. Retention is handled by the JSON
+      # files themselves (24h of raw checks, 90 days of daily rollups).
+      - name: Save results to data branch
+        run: |
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet --orphan snapshot
+          git add -A
+          git commit --quiet -m "Status at $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --force --quiet origin HEAD:refs/heads/data

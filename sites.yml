@@ -1,0 +1,31 @@
+# Sites to monitor. Edit this list and push — the next scheduled run picks it up.
+#
+# Per-site options:
+#   name:            display name (required, must be unique)
+#   url:             full URL to request with GET (required)
+#   expected_status: HTTP status that counts as "up" (default 200)
+#   keyword:         optional text that must appear in the response body
+#   timeout:         optional per-site timeout, e.g. 15s (default from settings)
+
+settings:
+  # A site is marked DOWN only after this many failed checks in a row.
+  failure_threshold: 2
+  default_timeout: 10s
+
+notify:
+  email:
+    enabled: true
+    # Recipients. Leave empty to send to the GMAIL_USER account itself.
+    to: []
+  github_issues:
+    enabled: true
+    # GitHub user to assign incident issues to (triggers a GitHub email/push).
+    # Leave empty to use the repository owner.
+    assignee: ""
+
+sites:
+  - name: Portfolio
+    url: https://dbasdanis.github.io
+  - name: Example
+    url: https://example.com
+    keyword: Example Domain
