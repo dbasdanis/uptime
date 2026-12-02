@@ -4,13 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Status</title>
+  <meta name="description" content="Live uptime and response times for our sites">
+
+  <!-- Icons: SVG for Chrome/Firefox/Edge, PNG + ICO for Safari and older browsers -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" id="favicon-svg">
+  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="alternate icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <!-- Safari / iOS: home screen, favourites and tab bar -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <meta name="apple-mobile-web-app-title" content="Status">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Chrome / Android: install as app, address-bar colour -->
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
     <header class="top">
       <div>
-        <h1>Status</h1>
+        <h1><img class="logo" src="favicon.svg" alt="" width="32" height="32"> Status</h1>
         <p id="updated" class="muted">Loading…</p>
       </div>
       <button id="refresh" class="btn" type="button" title="Reload data now">

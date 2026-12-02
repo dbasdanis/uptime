@@ -270,9 +270,22 @@ function renderIncidents(list) {
   }).join("");
 }
 
+// Tab icon + title follow the overall status, so an outage is visible in a background tab.
+// (Browsers that use the SVG favicon pick this up; others keep the static green PNG.)
+const FAVICON_COLORS = { up: ["#22c55e", "#15803d"], partial: ["#f59e0b", "#b45309"], down: ["#ef4444", "#b91c1c"] };
+function updateTab(overall, downCount) {
+  const [a, b] = FAVICON_COLORS[overall] || FAVICON_COLORS.up;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#g)"/><path d="M9 34h10l5-11 8 21 6-16 4 6h13" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const link = document.getElementById("favicon-svg");
+  if (link) link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  document.title = downCount ? `(${downCount} down) Status` : "Status";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", a);
+}
+
 function render() {
   const end = Date.parse(data.generated_at);
   charts.clear();
+  updateTab(data.overall, data.sites.filter((s) => s.status === "down").length);
 
   const banner = $("#banner");
   const down = data.sites.filter((s) => s.status === "down");

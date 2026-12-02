@@ -1,3 +1,5 @@
+<img src="site/icon-192.png" alt="" width="72" height="72" align="right">
+
 # uptime
 
 A free uptime monitor and status page that runs entirely on GitHub: no server, no cost.
