@@ -24,8 +24,9 @@ notify:
     assignee: ""
 
 sites:
-  - name: Portfolio
-    url: https://dbasdanis.github.io
-  - name: Example
-    url: https://example.com
-    keyword: Example Domain
+  - name: MenuClick
+    url: https://menuclick.gr
+  - name: EasyFix Studio
+    url: https://easyfixstudio.gr
+  - name: Pet Hotel Larissa
+    url: https://pethotellarissa.gr
