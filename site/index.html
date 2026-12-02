@@ -8,24 +8,34 @@
 </head>
 <body>
   <main>
-    <header>
-      <h1>Status</h1>
-      <p id="updated" class="muted">Loading…</p>
+    <header class="top">
+      <div>
+        <h1>Status</h1>
+        <p id="updated" class="muted">Loading…</p>
+      </div>
+      <button id="refresh" class="btn" type="button" title="Reload data now">
+        <span aria-hidden="true">↻</span> Refresh
+      </button>
     </header>
 
     <section id="banner" class="banner" hidden></section>
+
+    <section id="stats" class="stats-row" hidden></section>
 
     <section id="sites" class="sites"></section>
 
     <section>
       <h2>Incidents</h2>
+      <p class="muted section-note">A site counts as down after 2 failed checks in a row. Single failed checks are shown on each site's 24h timeline.</p>
       <ul id="incidents" class="incidents"></ul>
     </section>
 
     <footer class="muted">
-      Checked every ~5 minutes by GitHub Actions.
+      Checked every ~5 minutes by GitHub Actions · page refreshes every minute
     </footer>
   </main>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
   <script src="app.js"></script>
 </body>
 </html>

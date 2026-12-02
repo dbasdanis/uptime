@@ -114,13 +114,15 @@ type SiteSummary struct {
 	DownSince   *time.Time         `json:"down_since,omitempty"`
 	Uptime      map[string]float64 `json:"uptime"` // "24h","7d","30d","90d"; -1 = no data
 	Days        []DaySummary       `json:"days"`   // oldest → newest, always 90 entries
-	Recent      []Check            `json:"recent"` // last 24h raw checks (errors stripped)
+	Recent      []Check            `json:"recent"` // last 24h raw checks, incl. failure reasons
 }
 
 type DaySummary struct {
 	Date   string  `json:"date"`
 	Uptime float64 `json:"uptime"` // -1 = no data
 	AvgMS  int64   `json:"avg_ms"`
+	Checks int     `json:"checks"`
+	Failed int     `json:"failed"`
 }
 
 func BuildSummary(now time.Time, sites []config.Site, st *State, hist map[string]*History, inc []Incident) Summary {
@@ -139,9 +141,9 @@ func BuildSummary(now time.Time, sites []config.Site, st *State, hist map[string
 		if ss.Status == StatusDown {
 			down++
 		}
-		recent := make([]Check, len(h.Checks))
-		for i, c := range h.Checks {
-			recent[i] = Check{T: c.T, OK: c.OK, MS: c.MS}
+		recent := h.Checks
+		if recent == nil {
+			recent = []Check{}
 		}
 		sum.Sites = append(sum.Sites, SiteSummary{
 			Name:        site.Name,
@@ -184,6 +186,8 @@ func dayBars(h *History, now time.Time) []DaySummary {
 		ds := DaySummary{Date: date, Uptime: -1}
 		if d, ok := byDate[date]; ok && d.Total > 0 {
 			ds.Uptime = pct(d.Up, d.Total)
+			ds.Checks = d.Total
+			ds.Failed = d.Total - d.Up
 			if d.Up > 0 {
 				ds.AvgMS = d.SumMS / int64(d.Up)
 			}
