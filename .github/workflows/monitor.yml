@@ -2,7 +2,9 @@ name: Monitor
 
 on:
   schedule:
-    - cron: "*/5 * * * *" # every 5 minutes (GitHub may start it later)
+    # Every 5 minutes, offset from :00/:05/:10… where GitHub's scheduler is
+    # busiest and most likely to delay or drop runs. GitHub may still start late.
+    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"
   workflow_dispatch: # "Run workflow" button for manual checks
   push: # check right away when the site list or checker changes
     branches: [main]
