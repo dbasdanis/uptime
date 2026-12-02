@@ -26,7 +26,11 @@ notify:
 sites:
   - name: MenuClick
     url: https://menuclick.gr
+  # easyfixstudio.gr sits behind Cloudflare Bot Fight Mode, which challenges
+  # GitHub's servers (HTTP 403). Check the Cloudflare Pages origin instead.
+  # This catches site/deploy failures, but not domain, DNS or zone-level issues.
   - name: EasyFix Studio
-    url: https://easyfixstudio.gr
+    url: https://easyfix-web.pages.dev
+    keyword: Software Studio
   - name: Pet Hotel Larissa
     url: https://pethotellarissa.gr
