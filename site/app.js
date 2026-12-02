@@ -5,6 +5,10 @@
 //   ?data=../data/status.json      read a local file
 //   ?repo=owner/name               read another repo's data branch
 
+// Filled in by the Pages deploy workflow from the VERSION file and the commit.
+const APP_VERSION = "__APP_VERSION__";
+const APP_COMMIT = "__APP_COMMIT__";
+
 const params = new URLSearchParams(location.search);
 const REFRESH_MS = 60_000;
 const DAY_MS = 86_400_000;
@@ -278,7 +282,7 @@ function updateTab(overall, downCount) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#g)"/><path d="M9 34h10l5-11 8 21 6-16 4 6h13" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const link = document.getElementById("favicon-svg");
   if (link) link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
-  document.title = downCount ? `(${downCount} down) Status` : "Status";
+  document.title = downCount ? `(${downCount} down) Uptime` : "Uptime";
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", a);
 }
 
@@ -355,6 +359,21 @@ async function load() {
     btn.classList.remove("spinning");
   }
 }
+
+// Version label in the footer (shows "dev" when running locally, unstamped).
+(function showVersion() {
+  const stamped = !APP_VERSION.startsWith("__");
+  const el = $("#version");
+  const repoURL = repoName ? `https://github.com/${repoName}` : "";
+  if (!stamped) { el.textContent = "Uptime · dev build"; return; }
+  const commit = !APP_COMMIT.startsWith("__") && repoURL
+    ? ` · <a href="${repoURL}/commit/${esc(APP_COMMIT)}" target="_blank" rel="noopener" title="Deployed commit">${esc(APP_COMMIT.slice(0, 7))}</a>`
+    : "";
+  const ver = repoURL
+    ? `<a href="${repoURL}" target="_blank" rel="noopener">Uptime v${esc(APP_VERSION)}</a>`
+    : `Uptime v${esc(APP_VERSION)}`;
+  el.innerHTML = ver + commit;
+})();
 
 $("#refresh").addEventListener("click", load);
 load();

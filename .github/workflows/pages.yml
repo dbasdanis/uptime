@@ -5,7 +5,7 @@ name: Deploy status page
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "VERSION", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -25,6 +25,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Stamp version and commit into the page
+        run: |
+          version="$(tr -d '[:space:]' < VERSION)"
+          sed -i -e "s/__APP_VERSION__/${version}/" -e "s/__APP_COMMIT__/${GITHUB_SHA}/" site/app.js
+          grep -q "__APP_" site/app.js && { echo "stamping failed"; exit 1; } || echo "Stamped v${version} (${GITHUB_SHA::7})"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,6 +1,6 @@
 {
-  "name": "Uptime Status",
-  "short_name": "Status",
+  "name": "Uptime",
+  "short_name": "Uptime",
   "description": "Live uptime and response times for our sites",
   "start_url": "./",
   "scope": "./",

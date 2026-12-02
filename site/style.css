@@ -210,3 +210,7 @@ td.err { color: var(--down); }
 .tooltip b { font-weight: 600; }
 
 footer { margin-top: 40px; font-size: 13px; }
+
+footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer .version a { color: inherit; }
+footer .version a:hover { color: var(--line); }
