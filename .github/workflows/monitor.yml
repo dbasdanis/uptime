@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: "*/5 * * * *" # every 5 minutes (GitHub may start it later)
   workflow_dispatch: # "Run workflow" button for manual checks
+  push: # check right away when the site list or checker changes
+    branches: [main]
+    paths:
+      - "sites.yml"
+      - "cmd/**"
+      - "internal/**"
+      - ".github/workflows/monitor.yml"
 
 permissions:
   contents: write # push results to the data branch
