@@ -2,6 +2,8 @@
 
 A free uptime monitor and status page that runs entirely on GitHub: no server, no cost.
 
+**📊 Live status page: https://dbasdanis.github.io/uptime/**
+
 - **Checks** every site in [`sites.yml`](sites.yml) every ~5 minutes with GitHub Actions
 - **Alerts** by Gmail email and a GitHub issue when a site goes down, and again when it recovers
 - **Status page** on GitHub Pages with 90-day uptime bars, uptime %, response-time chart and incident history
