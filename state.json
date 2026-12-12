@@ -1,0 +1,22 @@
+{
+  "sites": {
+    "easyfix-studio": {
+      "status": "up",
+      "consecutive_fails": 0,
+      "last_checked": "2026-12-12T20:55:26.100561651Z",
+      "last_latency_ms": 126
+    },
+    "menuclick": {
+      "status": "up",
+      "consecutive_fails": 0,
+      "last_checked": "2026-12-12T20:55:26.100362406Z",
+      "last_latency_ms": 259
+    },
+    "pet-hotel-larissa": {
+      "status": "up",
+      "consecutive_fails": 0,
+      "last_checked": "2026-12-12T20:55:26.100348758Z",
+      "last_latency_ms": 666
+    }
+  }
+}

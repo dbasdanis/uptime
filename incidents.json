@@ -1,0 +1,26 @@
+[
+  {
+    "site": "MenuClick",
+    "slug": "menuclick",
+    "start": "2026-12-08T18:25:25.986353846Z",
+    "end": "2026-12-08T19:15:37.163079219Z",
+    "reason": "timeout",
+    "issue": 3
+  },
+  {
+    "site": "Pet Hotel Larissa",
+    "slug": "pet-hotel-larissa",
+    "start": "2026-12-08T18:05:28.688946332Z",
+    "end": "2026-12-08T19:15:37.163076485Z",
+    "reason": "timeout",
+    "issue": 2
+  },
+  {
+    "site": "MenuClick",
+    "slug": "menuclick",
+    "start": "2026-12-08T18:05:28.688953904Z",
+    "end": "2026-12-08T18:20:38.900979021Z",
+    "reason": "timeout",
+    "issue": 1
+  }
+]
